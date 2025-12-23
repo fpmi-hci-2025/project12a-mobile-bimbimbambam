@@ -1,85 +1,98 @@
-# Figma Make Local Runner
+# Мобильное приложение (Android) — Каталог товаров
 
-A skeleton project designed to run code downloaded from Figma Make locally, so you can easily modify the generated code with your favorite tools.
+## Обзор
 
-> Figma now allows you to download an entire runnable project directly.  
-> You may try this project if you encounter issues running the project downloaded from Figma Make
+Данное приложение является **мобильной Android-версией веб-каталога товаров**, разработанной на основе существующего веб-приложения с использованием **Capacitor**.
 
-This project also includes a `build:single` command to generate a single HTML file containing your entire app.  
-This is useful if you want to share your app as a standalone file.
+Мобильное приложение использует **один и тот же React-код**, что и веб-версия, и взаимодействует с тем же backend API.  
+Приложение запускается внутри WebView и адаптировано под мобильные устройства Android.
 
-## ⚡ How It Works
+---
 
-1. **Pre-installed Packages**  
-   This project comes with many packages that Figma Make-generated code may require (see `package.json`). If you encounter errors about missing dependencies, simply install the required packages using `npm install <package-name>`.
+## Используемые технологии
 
-2. **Automatic Removal of Version Specifiers in Imports**  
-   Figma Make sometimes generates import statements with explicit version specifiers, for example:
+- React
+- TypeScript
+- Vite
+- Capacitor
+- Android Studio
+- Tailwind CSS
+- REST API
+- JWT-аутентификация
 
-   ```js
-   import { Slot } from "@radix-ui/react-slot@1.1.2";
-   ```
+---
 
-   This can cause version conflicts or issues with local development.  
-   **Solution:**  
-   This project uses a custom Vite plugin that automatically removes version specifiers from import statements during build and development.  
-   The above import will be transformed to:
+## Архитектура приложения
 
-   ```js
-   import { Slot } from "@radix-ui/react-slot";
-   ```
+- Основная логика реализована в веб-приложении
+- Мобильная версия использует WebView через Capacitor
+- Backend API полностью общий для web и mobile версий
+- Навигация, состояние и аутентификация не дублируются
 
-   This ensures compatibility with the dependencies installed in your project.
+---
 
-   > If you still see errors about missing packages, install them manually as needed.
+## Функциональные возможности
 
-3. **Resolve `figma:asset/` Imports**  
-   Figma Make may generate imports like:
+### Аутентификация
+- Вход в систему
+- Регистрация пользователя
+- Хранение JWT-токена
+- Обработка истечения сессии
 
-   ```js
-   import logo from "figma:asset/logo.svg";
-   ```
+### Каталог товаров
+- Просмотр списка товаров
+- Навигация по категориям
+- Пагинация
+- Страница товара
 
-   This project includes a custom Vite plugin that automatically resolves these imports to files in your local `src/assets` directory.
+### Поиск и сортировка
+- Поиск товаров по названию
+- Сортировка по цене, рейтингу и названию
+- Отдельные элементы управления для мобильного интерфейса
 
-## 📋 Prerequisites
+### Фильтрация
+- Диапазон цен
+- Фильтр по брендам
+- Минимальный рейтинг
+- Только товары в наличии
+- Выезжающая панель фильтров
+- Кнопки «Применить» и «Сбросить фильтры»
 
-Before you begin, ensure you have the following installed:
+### Избранное и сравнение
+- Добавление товаров в избранное
+- Сравнение товаров
+- Счётчики избранных и сравниваемых товаров
 
-- [Node.js](https://nodejs.org/) (version 18 or higher)
-- [npm](https://www.npmjs.com/) (comes with Node.js)
+### Корзина и заказы
+- Управление корзиной
+- Изменение количества товаров
+- Создание заказа
+- Оплата заказа
 
-## 🛠️ Installation & Setup
+---
 
-### 1. Clone the Repository
+## Адаптация под Android
 
-```bash
-git clone https://github.com/likang/figma-make-local-runner
-cd figma-make-local-runner
-```
+- Учёт системной строки состояния (status bar)
+- Использование safe-area для корректных отступов
+- Корректное отображение элементов управления
+- Адаптивная верстка под различные размеры экранов
 
-### 2. Download Code from Figma Make
+---
 
-1. Export your code from Figma Make
-2. Decompress the downloaded files
-3. Copy the `src` folder into the root of this project, replacing the existing `src` folder.
+## Взаимодействие с API
 
-**Important**: Make sure to replace or merge with the existing files in the `src` folder. The current `src` folder contains a demo application that you should replace with your Figma Make code.
+- Используется REST API
+- Все запросы выполняются через общий сервис
+- Аутентификация реализована через JWT
+- Ошибки API корректно обрабатываются и отображаются пользователю
 
-### 3. Install Dependencies
+---
 
-```bash
-npm install
-```
+## Сборка и запуск Android-приложения
 
-### 4. Start Development Server
+1. Сборка веб-приложения
+2. Синхронизация с Capacitor
+3. Открытие проекта в Android Studio
+4. Запуск приложения на эмуляторе или физическом устройстве
 
-```bash
-npm run dev
-```
-
-The application will be available at `http://localhost:5173` (or another port if 5173 is occupied).
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
